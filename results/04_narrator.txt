@@ -1,12 +1,4 @@
-371 caught fraud events: {'card_testing': 95, 'counterfeit_card': 93, 'account_takeover': 92, 'dormant_reactivation': 91}
-                            n correct        ci95 unclear sure_wrong halluc dir_err value_err usd_per_1k
-names                     371     68%  [63%, 72%]     17%        16%     0%      0%       12%      0.532
-names+pct                 371     63%  [59%, 68%]     19%        17%     0%      0%        6%      0.534
-glossary+pct              371     68%  [64%, 73%]      7%        25%     0%      0%        6%      0.672
-names+pct|top_10+context  371     82%  [78%, 86%]      2%        15%     0%      0%        5%      0.533
-top_10+context            371     81%  [78%, 85%]      4%        15%     0%      0%        4%      0.708
-
-hook case F138763: score 0.97, truth dormant_reactivation. claude-haiku-5-5 (2026-10-13) answered dormant_reactivation, because:
+case F138763: score 0.97, truth dormant_reactivation. claude-haiku-5-5 (2026-10-13) answered dormant_reactivation, because:
   device_age_days: raises_risk, value vs normal: lower
   cust_txn_count_30d: raises_risk, value vs normal: lower
   longest_gap_days_90d: raises_risk, value vs normal: higher

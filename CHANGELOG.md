@@ -1,5 +1,13 @@
 # Changelog
 
+## v6.1 (2026-11-30): seven shorter code blocks, same numbers
+Benjy's request: simpler, shorter code blocks in the article (seven of them), with all results regenerated.
+- The article's blocks go from 12 files, 464 lines, to 7 files, 202 lines: setup, data + models, evidence, narrator, check, experiments (split across Results 1-3), better features.
+- The plumbing (seeds, LightGBM settings, case building, the cached `ask()`, analysis helpers) moved verbatim into `recipe.py`. Figures moved to `code/08_figures.py`.
+- Regenerated with `run_all.py`: 0 API calls, 0 prompt drift. Every repo-script output is identical to v6 except the replay counters. Figures 1-4 are byte-identical.
+- The hero's label is now "The narrative we tell the client:" (Benjy's edit in the TDS draft).
+- No features were removed: still 43 expert features, plus 19 in the better-features section.
+
 ## v6 (2026-11-06): better features, better context, 371 cases, a second world, plain words
 Benjy's requests: improve the features and AUROC, find out why percentiles seem to hurt, add richer "what larger/smaller means" context, use more cases and a larger variety, write for readers outside the domain (simple terms, domain knowledge shown through edge cases and what works), no "pre-registered" in the main text, bloated feature sets are fine. He approved more cases + a second world and a USD 7 cap (spent USD 5.38 in this round, USD 8.84 for the whole project).
 

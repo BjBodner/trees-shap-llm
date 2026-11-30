@@ -10,8 +10,9 @@ def run_in(space, stem):
 run_in(w2, "01_setup")
 w2["SEEDS"] = dict(zip(["fraud", "aml", "credit", "claims", "secops", "sample"],
                        [int(s.generate_state(1)[0]) for s in np.random.SeedSequence(20261106).spawn(6)]))
-print(run_in(w2, "02_fraud_data").strip().splitlines()[0])
-print(run_in(w2, "03_models").strip().splitlines()[-1])
+o2 = run_in(w2, "02_data_models").strip().splitlines()   # data, three feature sets, three models
+print(o2[0])
+print(o2[-1])
 ex2 = w2["RUNS"]["expert"]
 al2 = pd.DataFrame({"i": np.arange(len(w2["test_tx"])), "p": ex2["p"],
                     "event": w2["test_tx"].event_id, "label": w2["test_tx"].label})

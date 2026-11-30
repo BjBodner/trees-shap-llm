@@ -19,8 +19,9 @@ pip install -r code/requirements.txt
 python run_all.py               # all scripts in one namespace; stdout -> results/<script>.txt
 ```
 - **No API key needed.** Every LLM answer is cached in `llm_cache/responses.jsonl` (14,592 answers), and the narrator replays them. Each script that asks the model prints the replay count and the prompt drift (0).
-- **The article's 12 code blocks (ten steps, `code/01`-`10`)** (block 4 is three files: `04_evidence`, `04_llm`, `04_verify`), shown in full. Paste them in order into one notebook, from this repo's root or with `TSL_HOME` set to a clone. They rebuild every table and figure in the main text except five, which come from repo scripts (`code/11`, `13`, `16`, `19` and `20`).
-- **Repo-only scripts** (`code/11`-`18`) run after them in the same namespace:
+- **The article's 7 code blocks (`code/01`-`07`)**, shown in full. Block 6 is split across the article's three results. Paste them in order into one notebook. Block 1 downloads `tsl.py` and `recipe.py` if they aren't there. They reproduce every number in the main text except a few from repo scripts (`code/11`, `13`, `16`, `17`, `19` and `20`). `code/08_figures.py` draws the figures.
+- **`recipe.py`** holds the plumbing the blocks don't show: seeds, the LightGBM settings, case building, the cached LLM call (`ask()`) and the analysis helpers. It was moved verbatim from the earlier 12-block version, so every prompt and every number is unchanged (0 API calls, 0 prompt drift).
+- **Repo-only scripts** (`code/11`-`20`) run after them in the same namespace:
   - `11_feature_rounds.py`: how the 19 new features were chosen (cross-validation on train + val rows only).
   - `12_aml_desk.py`: the AML desk. `14_credit_desk.py`, `15_more_desks.py`: credit (real UCI data), insurance claims and security alerts.
   - `13_world2.py`: the fraud desk again with a new seed.
@@ -28,14 +29,16 @@ python run_all.py               # all scripts in one namespace; stdout -> result
   - `17_feature_ceiling.py`: what a plain tree names from the 43 inputs alone. `18_cost.py`: what it all cost.
   - `19_dormant_ablation.py`: the same alerts again with the "inactive for weeks" note removed. `20_habits.py`: which honest habits set off the false alarms.
 - **To re-ask the model,** put `ANTHROPIC_API_KEY=...` in `.env`. If the key isn't scoped to a workspace, also put `ANTHROPIC_WORKSPACE_ID=...` in `.env.local`. Haiku 5.5 has no temperature control, so live answers can be worded differently.
-- **Runtime** on an i7-10870H laptop with 16 GB RAM (CPU only), replaying the cache: about 5 minutes for blocks 1-10, about 15 minutes for everything.
+- **Runtime** on an i7-10870H laptop with 16 GB RAM (CPU only), replaying the cache: about 6 minutes for blocks 1-7, about 21 minutes for everything.
 - **Windows note:** Smart App Control can block freshly downloaded scikit-learn DLLs. The venv was built with `--system-site-packages`, reusing the system's scikit-learn 1.9.0.
 
 ## Layout
 | Path | What |
 |---|---|
-| `code/01_setup.py` ... `code/10_better_features.py` | The article's code blocks, in order |
-| `code/11_feature_rounds.py` ... `code/18_cost.py` | Repo-only scripts (see above) |
+| `code/01_setup.py` ... `code/07_better_features.py` | The article's code blocks, in order |
+| `code/08_figures.py` | Every figure in the article, including the hero |
+| `code/11_feature_rounds.py` ... `code/20_habits.py` | Repo-only scripts (see above) |
+| `recipe.py` | The plumbing behind the blocks: seeds, models, cases, the cached LLM call, analysis helpers |
 | `tsl.py` | Simulators (fraud, AML, claims, SOC), the 43-feature fraud builder, the credit loader, the plot theme and small helpers |
 | `glossary/*.csv` | Feature glossaries (pipe-separated): `fraud.csv` (43 rows), `fraud_v6.csv` (those plus the 19 new features), AML, claims, SOC, and `typologies.csv` |
 | `llm_cache/responses.jsonl` | Every narrator answer: key, prompt hash, model, date, tokens, JSON |
